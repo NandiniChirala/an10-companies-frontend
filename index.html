@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN10 Company</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f7fb;color:#333}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 60px;
+  background:#0a3cff;
+  color:white;
+}
+nav ul{display:flex;list-style:none;gap:25px}
+nav li{cursor:pointer;font-weight:500}
+
+/* HERO */
+.hero{
+  height:90vh;
+  background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("hero-bg.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+.hero h1{font-size:48px}
+.hero p{margin:15px 0}
+.hero button{
+  padding:14px 30px;
+  border:none;
+  border-radius:30px;
+  background:#0a3cff;
+  color:white;
+  font-weight:600;
+  cursor:pointer
+}
+
+/* SECTIONS */
+section{
+  padding:70px 60px;
+  display:none;
+}
+section.active{display:block}
+.title{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:30px
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1)
+}
+
+/* INFO BOX */
+.info-box{
+  max-width:450px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1)
+}
+
+/* ADMIN PANEL */
+input,button{
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border-radius:8px;
+  border:1px solid #ccc
+}
+button{
+  background:#0a3cff;
+  color:white;
+  border:none;
+  cursor:pointer
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h2>AN10 Company</h2>
+  <ul>
+    <li onclick="showSection('projects')">Projects</li>
+    <li onclick="showSection('clients')">Clients</li>
+    <li onclick="showSection('contact')">Contact</li>
+    <li onclick="showSection('panel')">Admin</li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>We Build Amazing Products</h1>
+    <p>High quality projects for modern businesses</p>
+    <button onclick="showSection('projects')">Get Started</button>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="title">Our Projects</h2>
+  <div class="grid">
+    <div class="card">
+  <h3>Sign Language Detection</h3>
+  <p>
+    An AI-based system developed using Python and Machine Learning techniques
+    to recognize and interpret hand gestures. The project supports both image
+    upload and real-time webcam detection, helping bridge the communication gap
+    between hearing-impaired and normal users.
+  </p>
+</div>
+
+<div class="card">
+  <h3>AgriYojana App</h3>
+  <p>
+    A Flutter-based mobile application designed to provide Indian farmers with
+    easy access to government agricultural schemes. The app displays scheme
+    details, eligibility criteria, and benefits, with a simple user interface
+    and Firebase authentication support.
+  </p>
+</div>
+
+<div class="card">
+  <h3>Rail Madad Enhancement</h3>
+  <p>
+    An AI-powered system created to enhance the Rail Madad platform by analyzing
+    passenger complaints. The project uses Natural Language Processing to
+    categorize issues, identify priority cases, and improve response efficiency
+    in railway grievance management.
+  </p>
+</div>
+
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <h2 class="title">Our Clients</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Diya Technologies</h3>
+      <p>Web Development Client</p>
+    </div>
+    <div class="card">
+      <h3>Aruna Solutions</h3>
+      <p>AI Project Client</p>
+    </div>
+    <div class="card">
+      <h3>Govt of India</h3>
+      <p>Public Sector Projects</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="title">Contact Us</h2>
+  <div class="info-box">
+    <p><b>Email:</b> contact@an10company.com</p><br>
+    <p><b>Phone:</b> +91 9000000000</p><br>
+    <p><b>City:</b> Hyderabad, India</p>
+  </div>
+</section>
+
+<!-- ADMIN PANEL (NO LOGIN) -->
+<section id="panel">
+  <h2 class="title">Admin Panel</h2>
+
+  <div class="grid">
+    <div class="card">
+      <button onclick="openProjectForm()">Add Project</button>
+    </div>
+    <div class="card">
+      <button onclick="openClientForm()">Add Client</button>
+    </div>
+    <div class="card">
+      <button onclick="viewData()">View Data</button>
+    </div>
+  </div>
+
+  <!-- ADD PROJECT -->
+  <div id="projectForm" class="info-box" style="display:none;margin-top:30px">
+    <h3>Add Project</h3>
+    <input id="pname" placeholder="Project Name">
+    <input id="pdesc" placeholder="Project Description">
+    <button onclick="addProject()">Save Project</button>
+  </div>
+
+  <!-- ADD CLIENT -->
+  <div id="clientForm" class="info-box" style="display:none;margin-top:30px">
+    <h3>Add Client</h3>
+    <input id="cname" placeholder="Client Name">
+    <input id="cinfo" placeholder="Client Email_ID">
+    <button onclick="addClient()">Save Client</button>
+  </div>
+
+  <!-- VIEW DATA -->
+  <div id="dataView" class="info-box" style="display:none;margin-top:30px"></div>
+</section>
+
+<script>
+let projects=[];
+let clients=[];
+
+function showSection(id){
+  document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:window.innerHeight,behavior:"smooth"});
+}
+
+function openProjectForm(){
+  projectForm.style.display="block";
+  clientForm.style.display="none";
+  dataView.style.display="none";
+}
+
+function openClientForm(){
+  clientForm.style.display="block";
+  projectForm.style.display="none";
+  dataView.style.display="none";
+}
+
+function addProject(){
+  projects.push(pname.value+" - "+pdesc.value);
+  alert("Project added");
+  pname.value="";
+  pdesc.value="";
+}
+
+function addClient(){
+  clients.push(cname.value+" - "+cinfo.value);
+  alert("Client added");
+  cname.value="";
+  cinfo.value="";
+}
+
+/* ✅ FIX IS HERE */
+function viewData(){
+  // hide forms
+  projectForm.style.display="none";
+  clientForm.style.display="none";
+
+  // show data only
+  dataView.style.display="block";
+
+  dataView.innerHTML =
+    "<h3>Projects</h3>" +
+    (projects.length ? projects.join("<br>") : "No projects added") +
+    "<hr><h3>Clients</h3>" +
+    (clients.length ? clients.join("<br>") : "No clients added");
+}
+</script>
+
+
+</body>
+</html>
